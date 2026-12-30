@@ -8,6 +8,7 @@ public sealed class ReportItemType : ObjectType<ReportItem>
     {
         descriptor.Field(x => x.WorstLoadingStep)
             .Type<SimulationStepType>()
+            .ParentRequires<ReportItem>(x => new { x.SimulationId, x.WorstLoadingStep })
             .Resolve(async context =>
             {
                 var item = context.Parent<ReportItem>();
