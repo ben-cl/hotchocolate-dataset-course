@@ -12,6 +12,8 @@ builder.Services
     .AddQueryType<Query>()
     .AddType<SimulationType>()
     .AddType<ReportItemType>()
+    .AddFiltering()
+    .AddSorting()
     .AddQueryContext()
     .ModifyRequestOptions(o => o.IncludeExceptionDetails = builder.Environment.IsDevelopment())
     .AddDataLoader<TimeZoneBySimulationIdDataLoader>();
