@@ -12,8 +12,8 @@ public class Query
         CancellationToken cancellationToken) =>
         await db.Simulations.ToListAsync(cancellationToken);
     
-    [UseFiltering]
-    [UseSorting]
+    [UseFiltering(typeof(ReportItemFilterType))]
+    [UseSorting(typeof(ReportItemSortType))]
     public async Task<List<ReportItem>> GetItemsAsync(
         AppDbContext db,
         QueryContext<ReportItem> query,
